@@ -30,7 +30,7 @@ Start with Figma for exploration and design reviews, and a browser playground or
 | shadcncraft | Existing native library and a plugin that can import shadcn Create presets or CSS themes. Prototype with your own preset before committing to a kit. [Plugin](https://shadcncraft.com/figma/plugin) |
 | Obra shadcn/ui | A Community Edition to try when evaluating native components. [Obra](https://shadcn.obra.studio/) |
 | shadcndesign, shadcn/studio, shadcn/ui Pro | Other kits to compare for component coverage, variables, variants, licensing and the workflow for updating themes. [shadcndesign](https://www.shadcndesign.com/) · [shadcn/studio](https://shadcnstudio.com/) · [shadcn/ui Pro Figma kit](https://pro.shadcn.co/docs/figma-kit) |
-| Generate a company library | Consider this when repeated maintenance of tokens, variants and icons justifies automation. Cloudflare's Kumo is a public example. [Kumo source](https://github.com/cloudflare/kumo) |
+| Generate a company library | Consider this when repeated maintenance of tokens, variants and icons justifies automation. [Cloudflare's approach and a shadcn pilot](code-to-figma.md) |
 
 If you adopt a kit, duplicate it into the team workspace subject to its license, import your preset or CSS using the kit's supported workflow, then verify both themes and the variants you actually ship. Maintain custom variants and structural changes in both places. Compare the Figma instance with the rendered component before publishing a shared change.
 

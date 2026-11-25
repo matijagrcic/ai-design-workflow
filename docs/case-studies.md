@@ -8,7 +8,7 @@ These teams demonstrate individual pieces of the proposed workflow. Use the exam
 
 **Sitecore Blok.** Sitecore publishes components and a theme through its public `@blok` shadcn registry. Engineers can inspect the component source and see how Sitecore exposes registry discovery through shadcn MCP. [Blok documentation](https://blok.sitecore.com/) · [MCP setup](https://blok.sitecore.com/mcp) · [Source](https://github.com/Sitecore/blok)
 
-**Cloudflare Kumo.** Cloudflare's code-based design system uses Base UI primitives, semantic tokens, a component registry, live documentation and an agent design skill. Its Figma plugin generates design assets from the system, including variables, components and icons. This is a model for automating Figma library updates when maintaining them by hand becomes expensive. [Kumo documentation](https://kumo-ui.com/) · [Source and Figma plugin](https://github.com/cloudflare/kumo) · [Design skill](https://kumo-ui.com/skill/) · [Cloudflare's internal AI engineering stack](https://blog.cloudflare.com/internal-ai-engineering-stack/)
+**Cloudflare Kumo.** Cloudflare's code-based design system uses Base UI primitives, semantic tokens, a component registry, live documentation and an agent design skill. It syncs theme variables to Figma and uses a plugin with component-specific generators to create editable Figma variants. [Code-to-Figma walkthrough](code-to-figma.md) · [Kumo Figma guide](https://kumo-ui.com/figma/) · [Design skill](https://kumo-ui.com/skill/) · [Cloudflare's internal AI engineering stack](https://blog.cloudflare.com/internal-ai-engineering-stack/)
 
 ## Designers iterating on a working product
 

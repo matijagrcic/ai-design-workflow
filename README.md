@@ -18,6 +18,7 @@ Figma is our workspace for exploration, user journeys, screen design and review.
 ## Start here
 
 - **Designers** can use the [Figma and shadcn guide](docs/figma-and-shadcn.md) to decide when a Figma kit will help and how to keep components aligned.
+- **Design system maintainers** can use the [code-to-Figma guide](docs/code-to-figma.md) to see how Cloudflare generates editable components from code and how to pilot the approach with shadcn.
 - **Engineers** can use the [implementation guide](docs/implementation.md) for the theme, private registry, agent setup and visual checks.
 - **Product teams** can run the [first pilot](docs/pilot.md) on one resource page and use the included PR checklist.
 - **Anyone introducing the workflow** can share the [public case studies](docs/case-studies.md) with the team.
