@@ -62,32 +62,54 @@ For this workflow, the committed theme is authoritative for the shipped implemen
 
 ## 5. Add Code Connect when repeated implementation justifies it
 
-Code Connect associates published Figma components with their real code usage. It improves Dev Mode and agent context; it does not generate the native component or synchronize its appearance. It currently supports Professional, Organization and Enterprise with a Dev or Full seat. Professional allows one active library and one active framework. [Code Connect overview](https://developers.figma.com/docs/code-connect/)
+Code Connect associates published Figma components with their real code usage in Dev Mode and agent context. [Code Connect overview](https://developers.figma.com/docs/code-connect/)
 
-For new mappings, use **`.figma.ts` or `.figma.js` template files**. Figma stopped actively maintaining its legacy framework-specific parsers on 17 August 2026; do not start new work with old React `.figma.tsx` examples. Existing mappings can be migrated and reviewed incrementally. [Template migration](https://developers.figma.com/docs/code-connect/templates-migration-guide/)
+### Code Connect on Professional
 
-In the product/design-system repository, install the CLI using that repository's package manager and commit the resolved version and lockfile. For npm:
+With a Full or Dev seat, create connections in Figma's Code Connect UI or publish them with the Code Connect CLI. Professional allows one active library and one active framework. The first publication sets both. On 27 October 2026, Figma Support answered a report of the same error from `send_code_connect_mappings`. Support confirmed that MCP can read active connections on Professional and that direct MCP creation is unavailable on that plan. [Figma Help Center](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect) · [Figma Support confirmation](https://forum.figma.com/ask-the-community-7/code-connect-on-the-professional-plan-docs-say-it-s-supported-but-there-s-no-code-connect-token-scope-and-mappings-are-rejected-59258) · [MCP integration](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/)
+
+Figma's GitHub skill still lists Organization or Enterprise as a prerequisite for all Code Connect use. The `add_code_connect_map` tool reference omits the plan restriction, and the CLI's GitHub release notes document publishing on Professional. Use the Help Center and Support clarification for plan access. [Figma GitHub skill](https://github.com/figma/mcp-server-guide/blob/main/skills/figma-code-connect/SKILL.md#prerequisites) · [MCP tool reference](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/#add_code_connect_map) · [CLI v2.0.2 release notes](https://github.com/figma/code-connect/releases/tag/v2.0.2)
+
+On 26 November 2026, we tried `add_code_connect_map` on a published Button component with a Professional Full seat. `get_code_connect_suggestions` worked, and the write returned the following text even though the tool result showed `isError: false`.
+
+> Code connections can only be made in libraries that are in Organization or Enterprise plans.
+
+We then saved Button, Input, Badge and Table mappings in the Code Connect UI. MCP read back all four source paths and returned a Code Connect snippet for a Button instance in a separate file. After either publishing route, use `get_code_connect_map` on a linked instance in a separate design file to confirm the expected source path. [MCP read tool](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/#get_code_connect_map)
+
+### Publish versioned mappings with the CLI
+
+Use **`.figma.ts` or `.figma.js` template files** for new CLI mappings. Figma stopped actively maintaining its legacy framework-specific parsers in August 2026. Migrate existing mappings incrementally. [Template migration](https://developers.figma.com/docs/code-connect/templates-migration-guide/)
+
+In the product or design system repository, install the CLI with the project's package manager and commit the resolved version and lockfile. Keep an existing pinned version unless intentionally upgrading. For pnpm:
 
 ```bash
-npm install --save-dev --save-exact @figma/code-connect
+pnpm add --save-dev --save-exact @figma/code-connect
 ```
 
-For Bun, use `bun add --dev --exact @figma/code-connect` instead. Keep an existing pinned version unless intentionally upgrading. The package provides the `figma` executable. Configure the template include paths, label and language in `figma.config.json`; use the [current quickstart](https://developers.figma.com/docs/code-connect/quickstart-guide/) for that setup. Supply a personal access token with **Code Connect: Write** and **File content: Read** through `FIGMA_ACCESS_TOKEN` using the team's secrets mechanism. Code Connect CLI token authentication is separate from MCP OAuth.
+For Bun, use `bun add --dev --exact @figma/code-connect` and replace `pnpm exec figma` in the examples with `bun run figma`. Configure the template include paths, label and language in `figma.config.json`. In Figma account settings, open **Security → Personal access tokens → Generate new token**. Select `file_code_connect:write` under **Development** and `file_content:read` under **Files**. Supply the token through `FIGMA_ACCESS_TOKEN` using the team's secrets mechanism. This token authenticates the CLI separately from MCP OAuth. [Figma token setup](https://help.figma.com/hc/en-us/articles/8085703771159-Manage-personal-access-tokens) · [CLI quickstart](https://developers.figma.com/docs/code-connect/quickstart-guide/)
 
 After the native component has been manually published to a Figma library, substitute its real URL:
 
 ```bash
-npx figma connect create "FIGMA_COMPONENT_URL" --outDir src/figma
+pnpm exec figma connect create "FIGMA_COMPONENT_URL" --outDir src/figma
 ```
 
 Complete the generated template's imports, example and property mappings against the real API. A Figma `Size = Small` might map to `size="sm"`, but only if that prop exists. Keep hover/focus illustration variants distinct from application props; an example state does not automatically belong in the React API.
 
 ```bash
-npx figma connect preview
-npx figma connect publish --dry-run
+pnpm exec figma connect preview
+pnpm exec figma connect publish --dry-run
 ```
 
-After reviewing the rendered usage and mapping diff, publish the mappings with `npx figma connect publish`. Publishing mappings is separate from publishing the Figma component library. For existing parser-based mappings, `npx figma connect migrate` is available; inspect the result and retain the originals until replacement mappings are verified. [CLI reference](https://developers.figma.com/docs/code-connect/cli-reference/) · [Manual library publication requirement](https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/)
+After reviewing the rendered usage and mapping diff, publish the mappings with `pnpm exec figma connect publish`. Publishing mappings is separate from publishing the Figma component library. Use `pnpm exec figma connect migrate` for existing parser-based mappings. Inspect the result and retain the originals until replacement mappings are verified. [CLI reference](https://developers.figma.com/docs/code-connect/cli-reference/) · [Manual library publication requirement](https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/)
+
+**CLI verification, 26 November 2026.** On Professional with a Full seat, Code Connect CLI 2.1.0 validated and published one React template for a previously unmapped Checkbox. We targeted only that template with `bun run figma connect publish --file src/figma/Checkbox.figma.ts`, first with `--dry-run` and then without it. We placed a linked Checkbox with `Value=Checked` and `State=Disabled` in a separate design file. Before publication, `get_code_connect_map` returned an empty map. After publication, it returned `hasTemplate: true`, the source `src/components/ui/checkbox.tsx`, the named import and the JSX below. The existing Button connection was still readable.
+
+```tsx
+import { Checkbox } from '#/components/ui/checkbox.tsx'
+
+<Checkbox aria-label="Select agreement" defaultChecked disabled />
+```
 
 ## 6. Implement, review and validate the working screen
 

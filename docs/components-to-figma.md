@@ -64,7 +64,8 @@ Follow [Connect Figma to your agent](implementation.md#connect-figma-to-your-age
 | --- | --- |
 | Code-to-canvas capture | Starter, Professional, Education, Organization or Enterprise; supported remote MCP client; edit access for an existing destination |
 | Native MCP canvas writing | Professional, Education, Organization or Enterprise; edit access; Full seat to write outside drafts |
-| Code Connect | Professional, Organization or Enterprise with Full/Dev seat; Professional has one active library and framework |
+| Code Connect on Professional | Full or Dev seat. Create connections in the Code Connect UI or CLI. MCP reads connections for one active library and framework. [Plan details and verification results](figma-to-components.md#code-connect-on-professional) |
+| Create Code Connect mappings directly through MCP | Unavailable on Professional. Figma's mapping tool requests an Organization or Enterprise library. Native MCP canvas writing has its own access rules. |
 | Direct Variables REST API | Enterprise entitlement plus the applicable membership, seat, file and token permissions |
 
 [Capture access](https://developers.figma.com/docs/figma-mcp-server/code-to-canvas/) · [Writing access](https://developers.figma.com/docs/figma-mcp-server/) · [Code Connect access](https://developers.figma.com/docs/code-connect/) · [Variables REST API](https://developers.figma.com/docs/rest-api/variables/)

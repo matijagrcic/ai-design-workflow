@@ -22,6 +22,7 @@ Designers can return to Figma at any point. When native canvas components help, 
 ## Start here
 
 - **Designers** can use the [Figma and shadcn guide](docs/figma-and-shadcn.md) to decide when a Figma kit will help and how to keep components aligned.
+- **Teams sharing a Figma library** can follow the steps to invite designers, build screens with linked instances and accept published updates. [Share a published library with designers](docs/figma-and-shadcn.md#share-a-published-library-with-designers)
 - **Components → Figma:** use the [export and native-library guide](docs/components-to-figma.md) for tokens, screen capture, reusable components, access requirements and update checks.
 - **Figma → components:** use the [implementation and mapping guide](docs/figma-to-components.md) for design context, reuse, token transfer, current Code Connect templates and acceptance criteria.
 - **Engineers** can use the [implementation guide](docs/implementation.md) for the theme, private registry, agent setup and visual checks.

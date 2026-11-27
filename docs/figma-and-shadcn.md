@@ -27,6 +27,12 @@ Create is a preset editor, not an importer that can infer a complete design syst
 
 Record typography and spacing against the app's theme configuration as well. Use stable semantic names across light and dark modes, and review each foreground and background pairing in context.
 
+## Share a published library with designers
+
+1. **Invite designers to the library.** In the published library file, open **Share**, enter the designers’ email addresses, choose **Can view** and click **Invite**. Reserve **Can edit** on the library for maintainers. Give designers **Can edit** on the separate product design file where they build screens. [Figma library permissions](https://help.figma.com/hc/en-us/articles/1500008731201-Add-or-remove-a-library-from-a-design-file)
+2. **Build screens with linked components.** In the product file, open **Assets → Libraries**, find your team’s library by name and select **Add to file**. Everyone editing that file can now drag components from **Assets** onto their screens. For example, drag in a Button and change its label to “Create project” through its text property. Keeping it as an instance preserves its link to the library. [Add a library to a design file](https://help.figma.com/hc/en-us/articles/1500008731201-Add-or-remove-a-library-from-a-design-file)
+3. **Publish changes and review them in each product file.** When a maintainer updates the main Button, they publish the change from the library file with a short description. Figma flags the update in each file using that Button. An editor opens **Review library updates → Updates**, checks the change on a screen and clicks **Update** beside Button to apply it to linked instances across that file. [Review and accept library updates](https://help.figma.com/hc/en-us/articles/360039234193-Review-and-accept-library-updates)
+
 ## Choose how much to mirror in Figma
 
 Start with Figma for exploration and design reviews, and a browser playground or Storybook for the implemented component library. A native Figma kit is useful when designers routinely need editable instances, component properties and auto layout while composing screens on the canvas. The shadcn CLI installs React source. An editable Figma library comes from a separate kit or a generator. [shadcn Figma resources](https://ui.shadcn.com/docs/figma)
